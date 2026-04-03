@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菲律宾潜水之旅 | 戴夫潜水日志</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+        
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background: #2a7a9a;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* 马赛克像素点阵效果 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(80, 140, 180, 0.25) 1px, transparent 1px),
+                radial-gradient(circle at 40% 70%, rgba(70, 130, 170, 0.2) 2px, transparent 2px),
+                radial-gradient(circle at 60% 20%, rgba(90, 150, 190, 0.3) 1px, transparent 1px),
+                radial-gradient(circle at 80% 50%, rgba(60, 120, 160, 0.15) 2px, transparent 2px),
+                radial-gradient(circle at 10% 60%, rgba(85, 145, 185, 0.25) 1px, transparent 1px),
+                radial-gradient(circle at 30% 90%, rgba(75, 135, 175, 0.2) 1px, transparent 1px),
+                radial-gradient(circle at 50% 40%, rgba(95, 155, 195, 0.25) 2px, transparent 2px),
+                radial-gradient(circle at 70% 80%, rgba(65, 125, 165, 0.15) 1px, transparent 1px),
+                radial-gradient(circle at 90% 10%, rgba(88, 148, 188, 0.2) 2px, transparent 2px),
+                radial-gradient(circle at 25% 85%, rgba(72, 132, 172, 0.25) 1px, transparent 1px),
+                radial-gradient(circle at 45% 15%, rgba(82, 142, 182, 0.2) 1px, transparent 1px),
+                radial-gradient(circle at 65% 55%, rgba(78, 138, 178, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 85% 35%, rgba(68, 128, 168, 0.15) 1px, transparent 1px),
+                radial-gradient(circle at 15% 45%, rgba(92, 152, 192, 0.25) 2px, transparent 2px),
+                radial-gradient(circle at 35% 75%, rgba(74, 134, 174, 0.2) 1px, transparent 1px),
+                radial-gradient(circle at 55% 5%, rgba(86, 146, 186, 0.25) 1px, transparent 1px),
+                radial-gradient(circle at 75% 95%, rgba(76, 136, 176, 0.2) 2px, transparent 2px),
+                radial-gradient(circle at 95% 65%, rgba(84, 144, 184, 0.15) 1px, transparent 1px);
+            background-size: 250px 250px, 300px 300px, 280px 280px, 320px 320px,
+                             270px 270px, 290px 290px, 260px 260px, 310px 310px,
+                             240px 240px, 330px 330px, 350px 350px, 340px 340px,
+                             360px 360px, 370px 370px, 380px 380px, 390px 390px, 400px 400px;
+            background-position: 0 0, 50px 50px, 100px 100px, 150px 150px,
+                                 25px 75px, 75px 125px, 125px 175px, 175px 25px,
+                                 200px 200px, 225px 275px, 275px 325px, 325px 375px,
+                                 350px 50px, 375px 100px, 400px 150px, 425px 200px, 450px 250px;
+            pointer-events: none;
+            z-index: 0;
+            animation: pixel-shimmer 8s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pixel-shimmer {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+        
+        /* 水下光线效果 */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(180deg, 
+                    rgba(40, 120, 160, 0.25) 0%, 
+                    rgba(30, 100, 140, 0.35) 50%,
+                    rgba(35, 90, 120, 0.3) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* 像素边框 - 柔和马赛克风格 */
+        .pixel-border {
+            border: 2px solid #6a9aba;
+            background: rgba(40, 90, 120, 0.85);
+            box-shadow: none;
+            position: relative;
+        }
+        
+        .pixel-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 4px,
+                    rgba(255, 255, 255, 0.02) 4px,
+                    rgba(255, 255, 255, 0.02) 8px
+                );
+            pointer-events: none;
+        }
+        
+        /* 游戏风格卡片 */
+        .game-card {
+            background: rgba(50, 100, 130, 0.8);
+            border: 1px solid #6a9aba;
+            box-shadow: none;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-2px);
+            box-shadow: none;
+        }
+        
+        /* 像素文字效果 */
+        .pixel-text {
+            text-shadow: 
+                2px 2px 0 rgba(0, 0, 0, 0.4);
+        }
+        
+        /* 游戏徽章 - 复古低饱和风格 */
+        .game-badge {
+            background: #c4a882;
+            border: 1px solid #8a7460;
+            box-shadow: none;
+            animation: badge-bounce 2s infinite;
+        }
+        
+        @keyframes badge-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+        
+        /* 氧气条样式 - 像素风格 */
+        .oxygen-bar {
+            background: rgba(30, 35, 40, 0.8);
+            border: 1px solid #6b7b7a;
+        }
+        
+        .oxygen-fill {
+            background: linear-gradient(90deg, #6a9d9a 0%, #7ab8b5 100%);
+            animation: energy-pulse 2s infinite;
+        }
+        
+        @keyframes energy-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* 气泡动画 */
+        .bubble {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, 
+                rgba(150, 200, 220, 0.35), 
+                rgba(100, 160, 180, 0.18) 50%, 
+                transparent 70%);
+            border: 1px solid rgba(150, 200, 220, 0.25);
+            animation: bubble-rise linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes bubble-rise {
+            0% {
+                transform: translateY(110vh) scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* 鱼群动画 */
+        .fish {
+            position: fixed;
+            font-size: 24px;
+            animation: fish-swim linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes fish-swim {
+            0% {
+                transform: translateX(calc(100vw + 100px));
+            }
+            100% {
+                transform: translateX(-100px);
+            }
+        }
+        
+        /* 天数数字样式 - 复古像素 */
+        .day-number {
+            font-size: 56px;
+            color: #a8c4c2;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 章节标题 */
+        .section-title {
+            background: linear-gradient(90deg, #4a8a9a 0%, #5a9aaa 100%);
+            border-left: 4px solid #8ac8c5;
+            box-shadow: none;
+        }
+        
+        /* 成员卡片 */
+        .member-card {
+            background: linear-gradient(135deg, #3d4752 0%, #4a5568 100%);
+            border: 1px solid #7a8b8a;
+        }
+        
+        /* 潜水记录卡片 */
+        .dive-card {
+            background: linear-gradient(135deg, #3a4a6a 0%, #4a5a7a 100%);
+            border: 1px solid #7a8b9a;
+        }
+        
+        /* 文本折叠效果 */
+        .dive-highlight-text {
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            position: relative;
+        }
+        
+        .dive-highlight-text.expanded {
+            max-height: 500px;
+        }
+        
+        .dive-highlight-text.collapsed {
+            max-height: 4.5em;
+        }
+        
+        .dive-highlight-text.collapsed::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1.5em;
+            background: linear-gradient(transparent, rgba(35, 40, 50, 0.9));
+        }
+        
+        .expand-btn {
+            cursor: pointer;
+            color: #c4a882;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+            transition: all 0.2s;
+        }
+        
+        .expand-btn:hover {
+            color: #d4b892;
+            transform: scale(1.05);
+        }
+        
+        /* 滚动指示器 */
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+            color: #a8c4c2;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+        
+        /* 统计面板 - 像素风格 */
+        .stats-panel {
+            background: rgba(50, 100, 130, 0.75);
+            border: 1px solid #6a9aba;
+            box-shadow: none;
+        }
+        
+        /* 金币图标 */
+        .coin {
+            color: #c4a882;
+            text-shadow: 1px 1px 0 #8a7460;
+            animation: coin-spin 3s linear infinite;
+        }
+        
+        @keyframes coin-spin {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+        }
+        
+        /* 波浪效果 */
+        .wave-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wave-effect::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #7ab8b5;
+            animation: wave-move 2s linear infinite;
+        }
+        
+        @keyframes wave-move {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+        
+        /* 像素风格行程卡片 - 柔和马赛克风格 */
+        .trip-card {
+            background: rgba(45, 95, 125, 0.85);
+            border: 1px solid #6a9aba;
+            border-radius: 0;
+            box-shadow: none;
+            transition: all 0.25s;
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .trip-card:hover {
+            transform: translateY(-3px);
+            box-shadow: none;
+        }
+        
+        .trip-card-header {
+            background: linear-gradient(135deg, #3a8a9a 0%, #4a9aaa 100%);
+            padding: 20px;
+            color: #c8d8d6;
+            position: relative;
+            border-bottom: 1px solid #6a9aba;
+        }
+        
+        .trip-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #8ab8b5, transparent);
+            animation: scan-line 3s linear infinite;
+        }
+        
+        @keyframes scan-line {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .trip-day-number {
+            font-size: 40px;
+            font-weight: 400;
+            line-height: 1;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+            color: #d8e8e6;
+        }
+        
+        .trip-date-badge {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px 12px;
+            border: 1px solid #8ab8b5;
+            font-size: 10px;
+            margin-top: 10px;
+            color: #c8d8d6;
+        }
+        
+        .trip-card-body {
+            padding: 20px;
+            color: #b8c8c6;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+        
+        .trip-title {
+            font-size: 12px;
+            color: #d8e8e6;
+            margin-bottom: 12px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .trip-time {
+            font-size: 10px;
+            color: #a8b8b6;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .trip-activities {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0;
+            padding: 14px;
+            margin-bottom: 16px;
+            border: 1px solid #5a9aba;
+        }
+        
+        .trip-activities-title {
+            font-size: 10px;
+            color: #c4a882;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+        
+        .trip-activities-list {
+            font-size: 9px;
+            color: #a8b8b6;
+            line-height: 2;
+        }
+        
+        .trip-note {
+            background: rgba(196, 168, 130, 0.12);
+            border-radius: 0;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #8a7460;
+            font-size: 9px;
+            color: #c4a882;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        .trip-dive-section {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #5a9aba;
+        }
+        
+        .trip-dive-title {
+            font-size: 10px;
+            color: #a8c4c2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .trip-dive-card {
+            background: rgba(55, 105, 135, 0.6);
+            border-radius: 0;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: none;
+            border: 1px solid #6a9aba;
+        }
+        
+        .trip-dive-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .trip-dive-site {
+            font-size: 11px;
+            font-weight: 400;
+            color: #c4a882;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .trip-dive-highlight {
+            font-size: 9px;
+            color: #b8c8c6;
+            line-height: 1.8;
+        }
+        
+        .trip-card-footer {
+            padding: 14px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid #5a9aba;
+            font-size: 10px;
+            color: #a8b8b6;
+            display: flex;
+            align-items: center;
+        }
+        
+        .trip-emoji-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 50px;
+            filter: none;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- 气泡效果 -->
+    <div id="bubble-container"></div>
+    
+    <!-- 鱼群效果 -->
+    <div id="fish-container"></div>
+    
+    <!-- Header -->
+    <header class="relative z-10 py-8 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- 主标题卡片 -->
+            <div class="pixel-border p-6 mb-6">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <span class="text-5xl">🐠</span>
+                    <div class="text-center">菲律宾 妈妈岛 &amp; 科隆</div>
+                    <span class="text-5xl">🤿</span>
+                </div>
+                
+                <div class="text-center text-xs mb-4" style="color: #a8c4c2;">
+                    📅 2025.09.26 - 2025.10.08 | 🕐 13天探险
+                </div>
+                
+                <!-- 氧气条 -->
+                <div class="max-w-md mx-auto mb-4">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span style="color: #a8c4c2;">💧 探险能量</span>
+                        <span style="color: #a8c4c2;">100%</span>
+                    </div>
+                    <div class="oxygen-bar h-4 rounded">
+                        <div class="oxygen-fill h-full rounded" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <!-- 徽章 -->
+                <div class="flex justify-center gap-3 flex-wrap">
+                    <div class="game-badge px-3 py-1 text-xs text-gray-900 font-bold">
+                        🏝️ 妈妈岛
+                    </div>
+                    <div class="game-badge px-3 py-1 text-xs text-gray-900 font-bold">
+                        🦈 长尾鲨
+                    </div>
+                    <div class="game-badge px-3 py-1 text-xs text-gray-900 font-bold">
+                        🚢 沉船
+                    </div>
+                    <div class="game-badge px-3 py-1 text-xs text-gray-900 font-bold">
+                        🦭 儒艮
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 潜水员信息 -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="stats-panel p-3 rounded text-center">
+                    <div class="text-3xl mb-1">👩‍🦰</div>
+                    <div class="text-xs" style="color: #a8c4c2;">Anny</div>
+                    <div class="text-xs mt-1" style="color: #c4a882;">⭐⭐⭐⭐⭐ 潜水员</div>
+                </div>
+                <div class="stats-panel p-3 rounded text-center">
+                    <div class="text-3xl mb-1">👨</div>
+                    <div class="text-xs" style="color: #a8c4c2;">Harry</div>
+                    <div class="text-xs mt-1" style="color: #c4a882;">⭐ 潜水员</div>
+                </div>
+                <div class="stats-panel p-3 rounded text-center">
+                    <div class="text-3xl mb-1">🎯</div>
+                    <div class="text-xs" style="color: #a8c4c2;">总潜水</div>
+                    <div class="text-xs mt-1" style="color: #c4a882;">16次</div>
+                </div>
+                <div class="stats-panel p-3 rounded text-center">
+                    <div class="text-3xl mb-1">🐟</div>
+                    <div class="text-xs" style="color: #a8c4c2;">发现生物</div>
+                    <div class="text-xs mt-1" style="color: #c4a882;">50+种</div>
+                </div>
+            </div>
+            
+            <!-- 滚动提示 -->
+            <div class="text-center scroll-indicator text-xs">
+                ▼ 向下探索旅程 ▼
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 pb-20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="schedule-container">
+            <!-- Cards will be inserted here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-8" style="border-top: 1px solid #6a9aba;">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="game-card p-4 rounded inline-block mb-4">
+                <div class="flex items-center gap-4 justify-center">
+                    <span class="text-3xl">🏆</span>
+                    <div class="text-left">
+                        <div class="text-xs mb-1" style="color: #a8c4c2;">探险完成!</div>
+                        <div class="text-xs" style="color: #c4a882;">感谢观看我们的潜水之旅</div>
+                    </div>
+                    <span class="text-3xl">🎉</span>
+                </div>
+            </div>
+            <p class="text-xs text-gray-400">
+                由 <a href="https://with.woa.com/" style="color: #8A2BE2;" target="_blank">With</a> 通过自然语言生成
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Schedule Data
+        const scheduleData = [
+            {
+                date: "9月26日",
+                day: "五",
+                dayNum: 1,
+                title: "香港 → 宿务 → 妈妈岛",
+                time: "19:25-22:20",
+                activities: ["22:20落地宿务", "坐车4小时", "坐船45分钟", "潜店车10:30接送", "约2:30到码头酒店", "8点左右坐船上岛"],
+                stay: "arryus apartelle",
+                notes: "长途跋涉的一天",
+                emoji: "✈️",
+                dives: []
+            },
+            {
+                date: "9月27日",
+                day: "六",
+                dayNum: 2,
+                title: "妈妈岛 | 潜水学习",
+                time: "全天",
+                activities: ["雷雨学习OW"],
+                stay: "妈妈岛",
+                emoji: "📚",
+                dives: [
+                    {
+                        site: "本岛潜点",
+                        highlight: "白天：没什么特别的，看到海龟、鳗鱼，很多海胆，潜导沉迷地找豆丁海马，依然没找到，evolution气打很足，感觉有230bar，不让带叮叮棒和手套，水温29度"
+                    },
+                    {
+                        site: "夜潜点",
+                        highlight: "夜潜：夜潜好好玩啊！各种各样的寄居蟹，有像白色面包蟹的还有中间像鸡蛋黄的，看到长尾鲨的雕塑，非常好玩，小东西特别多，完全看不过来，最后手电都没电了。中间放流的时候被海胆扎了，挺痛的"
+                    }
+                ]
+            },
+            {
+                date: "9月28日",
+                day: "日",
+                dayNum: 3,
+                title: "妈妈岛 | 看长尾鲨",
+                time: "全天",
+                activities: ["雷雨学习OW", "看长尾鲨", "下午陪伴潜水"],
+                stay: "妈妈岛",
+                emoji: "🦈",
+                dives: [
+                    {
+                        site: "长尾鲨潜点",
+                        highlight: "长尾鲨，四点半就集合了，第一潜潜了一个多小时，看到好几条长尾鲨，可可爱爱的大眼萌仔。依然没穿湿衣，还是有点冷的。长尾鲨的地方，有比较多小鱼河豚🐡 9点半就两潜结束回去啦，舒服"
+                    },
+                    {
+                        site: "North Point",
+                        highlight: "陪雷雨上ow"
+                    }
+                ]
+            },
+            {
+                date: "9月29日",
+                day: "一",
+                dayNum: 4,
+                title: "妈妈岛 | Gato岛",
+                time: "全天",
+                activities: ["Gato岛潜水探险"],
+                stay: "妈妈岛",
+                emoji: "🏝️",
+                dives: [
+                    {
+                        site: "Gato Island",
+                        highlight: "看到在洞里的白鳍鲨，闪电贝，车磲贝，海鳗，第一次看到了海马，好多海胆，被从天而降的海蛇吓一跳😱洞里好多黄黄的像向日葵一样的珊瑚？好漂亮，喜欢。第一次上船被水母服脱了换成了斗篷，舒服哈哈以后都要这样！ 地貌挺有意思的 但没看到什么特别的 本来想找个贝壳之类的带回去给雷雨当土特产的 但没找到合适的hh"
+                    }
+                ]
+            },
+            {
+                date: "9月30日",
+                day: "二",
+                dayNum: 5,
+                title: "妈妈岛 | 夜潜体验",
+                time: "全天",
+                activities: ["再次潜长尾鲨", "夜间潜水"],
+                stay: "妈妈岛",
+                emoji: "🌙",
+                dives: [
+                    {
+                        site: "长尾鲨潜点",
+                        highlight: "长尾鲨again 和雷雨的第一次fundive 雷雨深潜 在水下做题的时候 有2只长尾鲨在更下面游来游去 往更深潜的时候 发现自己不用做耳压了😲 看到好多长尾鲨，全程没有做耳压👍牛，雷雨潜得不错哦"
+                    },
+                    {
+                        site: "夜潜点",
+                        highlight: "夜潜，雷雨的夜潜课程，潜到一半发现手电没电了，找雷雨要了备用手电，然后他又叫我，看到他拿了个铁环with绳子，还以为是手电的一部分。接过来发现居然是个戒指💍，在水下戴在了右手无名指上。后来教练带我们去一个地方遮住手电的光，看到好多像萤火虫一样的浮游生物，特别美，特别浪漫。上船之后雷雨跟Elisa说我们刚刚结婚了，哈哈哈她大吃一惊给了我们俩人拥抱，并且告诉了全船的人。晚上和Daisy、cui哥吃完晚饭，往回走的路上居然6.9级地震了！离震中就50公里…难忘的一晚，what a big day"
+                    }
+                ]
+            },
+            {
+                date: "10月1日",
+                day: "三",
+                dayNum: 6,
+                title: "妈妈岛 → 宿务 → 科隆",
+                time: "12:25-13:45",
+                activities: ["非常早起出发", "妈妈岛到宿务", "飞往科隆"],
+                stay: "科隆",
+                notes: "转场日",
+                emoji: "🛫",
+                dives: []
+            },
+            {
+                date: "10月2日",
+                day: "四",
+                dayNum: 7,
+                title: "科隆 | 潜水学习",
+                time: "全天",
+                activities: ["雷雨学习A", "可以和FD一起"],
+                stay: "zurl resort",
+                notes: "zyk需补1500P",
+                emoji: "📖",
+                dives: [
+                    {
+                        site: "教室洞旁边的珊瑚",
+                        highlight: "很一般 因为去太晚了，洞没有美丽的光洒进来，不过穿线穿洞还蛮有意思的"
+                    },
+                    {
+                        site: "小小的本地沉船",
+                        highlight: "附近潜了下，还不错"
+                    }
+                ]
+            },
+            {
+                date: "10月3日",
+                day: "五",
+                dayNum: 8,
+                title: "科隆 | 沉船探索",
+                time: "全天",
+                activities: ["Okikawa Maru沉船穿越", "Akitaushima探险", "Lusong Wreck遗迹"],
+                stay: "科隆",
+                emoji: "🤿",
+                dives: [
+                    {
+                        site: "Okikawa Maru",
+                        highlight: "和惠州夫妻一起，一下去就能看到机枪，然后简单在小船舱里看了一下，没有进到里面，有点可惜"
+                    },
+                    {
+                        site: "Akitsushima",
+                        highlight: "换了一个group 和澳门couple、落单的河南人，5个人一起。船里有监狱，还蛮好玩的，钻来钻去"
+                    },
+                    {
+                        site: "Lusong Wreck",
+                        highlight: "比较浅，船的一部分都在水面了，有很多浮潜的人"
+                    }
+                ]
+            },
+            {
+                date: "10月4日",
+                day: "六",
+                dayNum: 9,
+                title: "科隆 | 儒艮探险",
+                time: "全天",
+                activities: ["儒艮保护区寻找海牛", "珊瑚礁生态观察"],
+                stay: "科隆",
+                emoji: "🦭",
+                dives: [
+                    {
+                        site: "儒艮保护区",
+                        highlight: "4点就起床了，再坐一个多小时车去北部的码头，登记又等了好久，再开了快一个小时去保护区，到了我们居然排最后。当地人还在那边找儒艮，在船上吃了酸辣粉和辛拉面👍，第一艘船等不了就走了，他们刚走就找到儒艮了哈哈，那个地方不能跳入水里，只能穿好了走楼梯进海里。下去之后儒艮一直在游动，疯狂踢腿追追追，到我们的时候儒艮正趴着睡觉，在地上滚来滚去太可爱了！！然后它居然立起来了，八块腹肌明明白白的，后来又追着儒艮一直游，整体还是很值得的"
+                    },
+                    {
+                        site: "附近的珊瑚点",
+                        highlight: "没啥特别的，看到几只海兔，来这个点的路上狂风暴雨🥶"
+                    }
+                ]
+            },
+            {
+                date: "10月5日",
+                day: "日",
+                dayNum: 10,
+                title: "科隆 | 陆地行A线",
+                time: "全天",
+                activities: ["科隆陆地游A线"],
+                stay: "科隆",
+                notes: "休息日",
+                emoji: "🚶",
+                dives: []
+            },
+            {
+                date: "10月6日",
+                day: "一",
+                dayNum: 11,
+                title: "科隆 | 沉船潜水",
+                time: "全天",
+                activities: ["雷雨学习A", "Olympia沉船探索", "Kogyo Maru探险"],
+                stay: "科隆",
+                emoji: "🎓",
+                dives: [
+                    {
+                        site: "Olympia",
+                        highlight: "是一个运粮船，神户造的，里面还有大米，潜导拿了一捧大米给我们看，大米就像流沙一样缓慢滑落，船外好多小黄鱼，船结构很有趣，挺值得探索，好玩。在最后有个🖼️画框一样的地方拍了个照，结果还action给我的时候，雷雨说他NDL为0了，吓我一跳，就没把action戴好，let it go🤷‍♀️"
+                    },
+                    {
+                        site: "Kogyo Maru",
+                        highlight: "工业丸 好玩好玩 船里结构很复杂，里面有一包一包水泥等等建筑材料，还有生锈的子弹 很喜欢这条船！"
+                    },
+                    {
+                        site: "Lusong Wreck",
+                        highlight: "面镜疯狂进水+起雾 大片的生姜一样的珊瑚 拜拜了科隆潜水"
+                    }
+                ]
+            },
+            {
+                date: "10月7日",
+                day: "二",
+                dayNum: 12,
+                title: "科隆 | 陆地行B线",
+                time: "全天",
+                activities: ["科隆陆地游B线"],
+                stay: "科隆",
+                notes: "已拼船",
+                emoji: "🚤",
+                dives: []
+            },
+            {
+                date: "10月8日",
+                day: "三",
+                dayNum: 13,
+                title: "科隆 → 马尼拉 → HK",
+                time: "8:25-10:10, 15:00-17:15",
+                activities: ["科隆飞马尼拉", "马尼拉飞香港", "回家"],
+                stay: "温馨的家",
+                notes: "旅程结束",
+                emoji: "🏠",
+                dives: []
+            }
+        ];
+
+        // Create bubbles
+        function createBubbles() {
+            const container = document.getElementById('bubble-container');
+            
+            for (let i = 0; i < 25; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = Math.random() * 20 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                bubble.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(bubble);
+            }
+        }
+        
+        // Create fish
+        function createFish() {
+            const container = document.getElementById('fish-container');
+            const fishTypes = ['🐟', '🐠', '🐡', '🦈', '🐙', '🦑'];
+            
+            for (let i = 0; i < 8; i++) {
+                const fish = document.createElement('div');
+                fish.className = 'fish';
+                fish.textContent = fishTypes[Math.floor(Math.random() * fishTypes.length)];
+                fish.style.top = Math.random() * 80 + 10 + 'vh';
+                fish.style.animationDuration = (Math.random() * 20 + 15) + 's';
+                fish.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(fish);
+            }
+        }
+
+        // Render schedule cards
+        let globalDiveIndex = 0;
+        
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            
+            scheduleData.forEach((day, index) => {
+                const card = document.createElement('div');
+                card.className = 'trip-card';
+                
+                let notesHTML = day.notes 
+                    ? `<div class="trip-note">💡 ${day.notes}</div>` 
+                    : '';
+                
+                // 渲染潜水记录
+                let divesHTML = '';
+                if (day.dives && day.dives.length > 0) {
+                    divesHTML = `<div class="trip-dive-section">`;
+                    divesHTML += `<div class="trip-dive-title">🤿 潜水记录</div>`;
+                    day.dives.forEach((dive, diveIndex) => {
+                        divesHTML += `
+                            <div class="trip-dive-card">
+                                <div class="trip-dive-site">
+                                    <span>📍</span>
+                                    <span>${dive.site}</span>
+                                </div>
+                                <div class="text-xs mb-2" style="color: #8a9a98;">✨ 潜水亮点</div>
+                                <div class="trip-dive-highlight dive-highlight-text" data-highlight-index="${globalDiveIndex}">
+                                    ${dive.highlight}
+                                </div>
+                                <div class="expand-btn text-xs mt-2" data-index="${globalDiveIndex}" style="display: none; color: #c4a882; cursor: pointer; font-weight: 400;">展开 ▼</div>
+                            </div>
+                        `;
+                        globalDiveIndex++;
+                    });
+                    divesHTML += `</div>`;
+                }
+                
+                // 活动列表
+                const activitiesHTML = `
+                    <div class="trip-activities">
+                        <div class="trip-activities-title">📋 活动安排</div>
+                        <div class="trip-activities-list">
+                            ${day.activities.map(a => `• ${a}`).join('<br>')}
+                        </div>
+                    </div>
+                `;
+                
+                card.innerHTML = `
+                    <div class="trip-card-header">
+                        <div class="trip-emoji-badge">${day.emoji}</div>
+                        <div class="trip-day-number">Day ${day.dayNum}</div>
+                        <div class="trip-date-badge">${day.date} · 星期${day.day}</div>
+                    </div>
+                    
+                    <div class="trip-card-body">
+                        <div class="trip-title">${day.title}</div>
+                        <div class="trip-time">
+                            <span>⏰</span>
+                            <span>${day.time}</span>
+                        </div>
+                        
+                        ${activitiesHTML}
+                        ${notesHTML}
+                        ${divesHTML}
+                    </div>
+                    
+                    <div class="trip-card-footer">
+                        <span>🏨</span>
+                        <span style="margin-left: 6px;">${day.stay}</span>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        // 检查并设置折叠状态
+        function checkCollapse() {
+            const highlightTexts = document.querySelectorAll('.dive-highlight-text');
+            highlightTexts.forEach((el) => {
+                const index = parseInt(el.getAttribute('data-highlight-index'));
+                
+                // 9月29日的Gato Island (index=4) 直接展开，不折叠
+                // 10月4日的儒艮保护区和珊瑚点 (index=12, 13) 直接展开，不折叠
+                if (index === 4 || index === 12 || index === 13) {
+                    el.classList.remove('collapsed');
+                    el.classList.add('expanded');
+                    const btn = el.parentElement.querySelector('.expand-btn');
+                    if (btn) {
+                        btn.style.display = 'none';
+                    }
+                    return;
+                }
+                
+                // 获取实际渲染高度
+                const height = el.scrollHeight;
+                // 获取计算后的行高
+                const computedStyle = window.getComputedStyle(el);
+                const lineHeight = parseFloat(computedStyle.lineHeight) || 18;
+                const maxLines = 3;
+                const maxHeight = lineHeight * maxLines;
+                
+                if (height > maxHeight + 5) {
+                    el.classList.add('collapsed');
+                    const btn = el.parentElement.querySelector('.expand-btn');
+                    if (btn) {
+                        btn.style.display = 'block';
+                    }
+                } else {
+                    el.classList.remove('collapsed');
+                    const btn = el.parentElement.querySelector('.expand-btn');
+                    if (btn) {
+                        btn.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createBubbles();
+            createFish();
+            renderSchedule();
+            
+            // 等待字体和图片加载完成后再检查高度
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    setTimeout(checkCollapse, 100);
+                });
+            } else {
+                setTimeout(checkCollapse, 300);
+            }
+            
+            // 为展开/收起按钮添加点击事件
+            document.getElementById('schedule-container').addEventListener('click', (e) => {
+                if (e.target.classList.contains('expand-btn')) {
+                    const index = e.target.getAttribute('data-index');
+                    const highlightText = document.querySelector(`[data-highlight-index="${index}"]`);
+                    
+                    if (highlightText.classList.contains('collapsed')) {
+                        highlightText.classList.remove('collapsed');
+                        highlightText.classList.add('expanded');
+                        e.target.textContent = '收起 ▲';
+                    } else {
+                        highlightText.classList.remove('expanded');
+                        highlightText.classList.add('collapsed');
+                        e.target.textContent = '展开 ▼';
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body>
+</html>
